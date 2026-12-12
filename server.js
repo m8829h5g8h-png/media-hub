@@ -108,7 +108,7 @@ function authorized(req) {
 }
 
 http.createServer(async (req, res) => {
-  const send = (code, body, type = 'application/json') => { res.writeHead(code, { 'Content-Type': type }); res.end(typeof body === 'string' ? body : JSON.stringify(body)); };
+  const send = (code, body, type = 'application/json') => { res.writeHead(code, { 'Content-Type': type }); res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body)); };
   if (!authorized(req)) { res.writeHead(401, { 'WWW-Authenticate': 'Basic realm="Media Hub"' }); return res.end('Auth required'); }
   const u = new URL(req.url, 'http://x');
   const handler = routes[`${req.method} ${u.pathname}`];
