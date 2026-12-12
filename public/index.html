@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media Hub</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+  <h1>🎬 Media Hub</h1>
+  <nav id="tabs">
+    <button data-tab="search" class="on">Search</button>
+    <button data-tab="queue">Downloads</button>
+    <button data-tab="library">Library</button>
+  </nav>
+  <div id="status"></div>
+</header>
+<main>
+  <section id="search">
+    <form id="sf">
+      <select id="stype"><option value="movie">Movies (Radarr)</option><option value="tv">TV (Sonarr)</option></select>
+      <input id="term" placeholder="Search for a title…" autofocus>
+      <button>Search</button>
+    </form>
+    <div id="opts"></div>
+    <div id="results" class="grid"></div>
+  </section>
+  <section id="queue" hidden><div id="qlist"></div></section>
+  <section id="library" hidden>
+    <select id="ltype"><option value="movie">Movies</option><option value="tv">TV</option></select>
+    <div id="llist" class="grid"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body></html>

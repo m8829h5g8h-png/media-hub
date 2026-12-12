@@ -1,0 +1,15 @@
+# ZimaOS: Apps -> "+" -> Install a customized app -> Docker Compose, paste this file.
+# Replace the IP and API keys. (Sonarr/Radarr: Settings -> General -> API Key.)
+services:
+  media-hub:
+    build: .
+    container_name: media-hub
+    restart: unless-stopped
+    ports:
+      - "8686:8080"
+    environment:
+      SONARR_URL: "http://192.168.1.50:8989"
+      SONARR_API_KEY: "your-sonarr-key"
+      RADARR_URL: "http://192.168.1.50:7878"
+      RADARR_API_KEY: "your-radarr-key"
+      APP_PASSWORD: ""   # optional: set to require a password (username can be anything)

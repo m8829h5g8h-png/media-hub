@@ -1,0 +1,17 @@
+:root{--bg:#12141a;--card:#1c1f28;--fg:#e8eaf0;--mut:#8b90a0;--acc:#5b8cff;--ok:#3ecf8e;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;background:var(--card);position:sticky;top:0;z-index:5}
+h1{font-size:18px;margin:0}nav{display:flex;gap:6px}
+button,select,input{font:inherit;color:var(--fg);background:#2a2e3a;border:1px solid #363b4a;border-radius:8px;padding:8px 12px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}nav button.on,form button,.add{background:var(--acc);border-color:var(--acc);color:#fff}
+#status{margin-left:auto;font-size:12px;color:var(--mut)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 10px;background:var(--bad)}.dot.ok{background:var(--ok)}
+main{padding:16px;max-width:1200px;margin:auto}form{display:flex;gap:8px;margin-bottom:12px}#term{flex:1}
+#opts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;color:var(--mut);align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:var(--card);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card img,.ph{width:100%;aspect-ratio:2/3;object-fit:cover;background:#2a2e3a;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.card .b{padding:8px 10px;display:flex;flex-direction:column;gap:6px;flex:1}.card .t{font-weight:600;font-size:14px}.card .y{color:var(--mut);font-size:12px}
+.card button{margin-top:auto;width:100%}.card button:disabled{background:#2a2e3a;border-color:#363b4a;color:var(--mut);cursor:default}
+.q{background:var(--card);border-radius:10px;padding:12px;margin-bottom:10px}.bar{height:6px;background:#2a2e3a;border-radius:3px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.q .r{display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:12px}.empty{color:var(--mut);padding:30px;text-align:center}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--acc);padding:10px 16px;border-radius:8px;display:none}
